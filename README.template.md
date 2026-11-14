@@ -219,4 +219,4 @@ B. Saha and K. Goebel, "Battery Data Set", NASA Prognostics Data Repository, NAS
 
 ## License
 
-Code: MIT (see `LICENSE`). Severson et al. 2019 data: CC BY 4.0 (data.matr.io), not redistributed here. NASA PCoE battery data: cite Saha & Goebel 2007; only aggregate results are included.
+Code: MIT (see `LICENSE`); third-party terms: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Severson et al. 2019 data: CC BY 4.0 (data.matr.io), not redistributed here. NASA PCoE battery data: cite Saha & Goebel 2007; only aggregate results are included.
