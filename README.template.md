@@ -6,10 +6,11 @@ LFP/graphite 18650 cells) plus four NASA PCoE lab cells with impedance data.
 
 **Findings** (all numbers rendered from `results/` and re-checked by the tests):
 
-- **Early prediction reproduces the paper's baseline, not its best model.** The one-feature variance
-  model has primary-test RMSE {{var_rmse_pt}} cycles (paper: {{paper_var_rmse_pt}}); my reconstructed
-  full model gets {{full_rmse_pt}} (paper: {{paper_full_rmse_pt}}), and a random forest is worse than
-  the linear models on both test sets.
+- **Early prediction comes close to two of the paper's three models.** Primary-test RMSE in cycles:
+  one-feature variance model {{var_rmse_pt}} (paper: {{paper_var_rmse_pt}}), discharge model
+  {{dis_rmse_pt}} (paper: {{paper_dis_rmse_pt}}), but my reconstructed full model only
+  {{full_rmse_pt}} (paper: {{paper_full_rmse_pt}}). A random forest is worse than the linear models on
+  both test sets.
 - **Fancier knee detectors do not clearly beat a naive threshold.** On {{w_slope_n}} held-out cells,
   "capacity < {{w_thr_frac}}% of early level" warns a median {{w_thr_lead}} cycles before end of life with
   {{w_thr_fa}}% false alarms; the rolling-slope detector has {{w_slope_fa}}% false alarms but warns later
@@ -178,7 +179,8 @@ smoothed, capacity; window and threshold copied from the Python detector's tuned
 checks) flags {{sql_knee_flagged}} cells before EOL with median lead {{sql_knee_lead}} cycles. Scored with
 the section-2 rule over all {{sql_knee_n}} cells (training cells included, since the threshold was tuned
 on them): {{sql_knee_tw}}% true warnings, {{sql_knee_fa}}% false alarms, median {{sql_knee_delay}} cycles
-after knee onset.
+after knee onset. On the {{sql_knee_test_n}} held-out cells alone, the set the table in section 2 uses, it is
+{{sql_knee_test_fa}}% false alarms and a median {{sql_knee_test_delay}} cycles after knee onset.
 `scripts/verify_clickhouse.py` loads the same tables into ClickHouse {{ch_version}} (Docker, 1 GB
 memory cap), runs every template and compares with DuckDB: {{ch_equal}} of {{ch_total}} templates give
 identical results at the precision the templates round to (up to 6 decimals; max absolute

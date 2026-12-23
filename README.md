@@ -6,10 +6,11 @@ LFP/graphite 18650 cells) plus four NASA PCoE lab cells with impedance data.
 
 **Findings** (all numbers rendered from `results/` and re-checked by the tests):
 
-- **Early prediction reproduces the paper's baseline, not its best model.** The one-feature variance
-  model has primary-test RMSE 138 cycles (paper: 138); my reconstructed
-  full model gets 125 (paper: 118), and a random forest is worse than
-  the linear models on both test sets.
+- **Early prediction comes close to two of the paper's three models.** Primary-test RMSE in cycles:
+  one-feature variance model 138 (paper: 138), discharge model
+  92 (paper: 91), but my reconstructed full model only
+  125 (paper: 118). A random forest is worse than the linear models on
+  both test sets.
 - **Fancier knee detectors do not clearly beat a naive threshold.** On 83 held-out cells,
   "capacity < 95% of early level" warns a median 186 cycles before end of life with
   2.4% false alarms; the rolling-slope detector has 0.0% false alarms but warns later
@@ -178,7 +179,8 @@ smoothed, capacity; window and threshold copied from the Python detector's tuned
 checks) flags 124 cells before EOL with median lead 146 cycles. Scored with
 the section-2 rule over all 124 cells (training cells included, since the threshold was tuned
 on them): 100.0% true warnings, 0.0% false alarms, median 176 cycles
-after knee onset.
+after knee onset. On the 83 held-out cells alone, the set the table in section 2 uses, it is
+0.0% false alarms and a median 231 cycles after knee onset.
 `scripts/verify_clickhouse.py` loads the same tables into ClickHouse 24.8.14.39 (Docker, 1 GB
 memory cap), runs every template and compares with DuckDB: 8 of 8 templates give
 identical results at the precision the templates round to (up to 6 decimals; max absolute

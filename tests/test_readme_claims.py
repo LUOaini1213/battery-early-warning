@@ -19,6 +19,11 @@ def test_variance_model_within_one_cycle_of_paper():
 def test_full_model_worse_than_paper_on_primary_and_rf_worse_than_linear():
     r = _j("early_prediction/metrics.json")["regression"]
     assert r["full"]["rmse_primary_test"] > 118
+    # Findings: "close to two of the paper's three models" (variance is pinned above, discharge here)
+    paper = _j("early_prediction/metrics.json")["paper_table1"]["discharge"]["rmse"]
+    d = r["discharge"]
+    mine = [d["rmse_train"], d["rmse_primary_test"], d["rmse_primary_test_excl_outlier"], d["rmse_secondary_test"]]
+    assert all(abs(a - b) <= 0.05 * b for a, b in zip(mine, paper))
     for s in ("rmse_primary_test", "rmse_secondary_test"):
         assert r["random_forest_full"][s] > max(r["variance"][s], r["discharge"][s], r["full"][s])
 

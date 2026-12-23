@@ -91,7 +91,7 @@
       "file": "bew/warning.py",
       "bug": "leakage: trailing slope window includes the next cycle",
       "caught": true,
-      "first_failing_test": null
+      "first_failing_test": "tests/test_pipelines_smoke.py::test_every_readme_key_is_written_by_the_pipelines"
     },
     {
       "file": "bew/warning.py",
@@ -245,6 +245,11 @@
     {
       "caught": 30,
       "total": 30,
+      "missed": []
+    },
+    {
+      "caught": 37,
+      "total": 37,
       "missed": []
     }
   ]

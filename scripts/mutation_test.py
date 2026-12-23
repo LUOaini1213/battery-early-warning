@@ -124,7 +124,7 @@ def main() -> None:
                 code, out = run_pytest(src, env)
             finally:
                 p.write_text(text, encoding="utf-8")
-            failed = re.findall(r"FAILED (\S+)", out)
+            failed = re.findall(r"^(?:FAILED|ERROR) (\S+)", out, re.M)  # ERROR: a fixture failed
             rows.append({"file": f, "bug": why, "caught": code != 0,
                          "first_failing_test": failed[0] if failed else ("error" if code not in (0, 1) else None)})
             print(("CAUGHT  " if code != 0 else "MISSED  ") + why, flush=True)

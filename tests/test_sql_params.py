@@ -6,7 +6,7 @@ import re
 import pandas as pd
 import pytest
 
-from bew import sql_layer
+from bew import sql_layer, warning_experiment
 from bew.config import REPO, RESULTS
 
 
@@ -37,6 +37,7 @@ def test_sql_knee_screen_score_matches_committed_csvs():
     got = sql_layer.score_knee_screen(cand, knees)
     want = json.loads((RESULTS / "sql" / "summary.json").read_text())["knee_candidates_scored"]
     assert got == want
+    assert sql_layer.KNEE_TOL == warning_experiment.TOL  # "scored with the section-2 rule"
 
 
 def test_score_knee_screen_counts_false_alarms_and_misses():
